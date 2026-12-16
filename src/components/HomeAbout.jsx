@@ -13,8 +13,8 @@ const HomeAbout = () => {
       ref={sectionRef}
       className="py-24 md:py-40 px-6 md:px-24 bg-[#F9F8F6]"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-24 items-center">
-        <div className="md:col-span-5 fade-in-up">
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
+        <div className="md:col-span-6 fade-in-up">
           <div className="aspect-[3/4] overflow-hidden relative group">
             <img
               src="/images/B3.jpg"
@@ -27,7 +27,7 @@ const HomeAbout = () => {
           </div>
         </div>
 
-        <div className="md:col-span-7 fade-in-up delay-100">
+        <div className="md:col-span-6 fade-in-up delay-100">
           <h2 className="text-4xl md:text-6xl font-serif font-medium mb-8 text-black leading-tight">
             {t.block1Title}
           </h2>

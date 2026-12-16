@@ -16,7 +16,7 @@ const HomeWelcome = () => {
         <h2 className="text-4xl md:text-6xl font-serif font-medium text-black leading-tight mb-6">
           {t.block4Title}
         </h2>
-        <p className="text-2xl md:text-4xl font-serif italic text-neutral-600">
+        <p className="text-2xl md:text-4xl font-serif text-neutral-600">
           {t.block4Subtitle}
         </p>
       </div>

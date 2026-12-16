@@ -43,17 +43,17 @@ const ProjectDetail = () => {
         </h1>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-neutral-300 pt-8 text-sm uppercase tracking-[0.15em]">
-          <div>
+          {getProjectLocation(project) && <div>
             <span className="block text-neutral-500 mb-2 font-medium">{t.location}</span>
             <span className="text-neutral-800 font-medium">{getProjectLocation(project)}</span>
-          </div>
+          </div>}
           <div>
             <span className="block text-neutral-500 mb-2 font-medium">{t.area}</span>
             <span className="text-neutral-800 font-medium">{project.area}</span>
           </div>
           <div>
             <span className="block text-neutral-500 mb-2 font-medium">{t.category}</span>
-            <span className="text-neutral-800 font-medium">{project.category}</span>
+            <span className="text-neutral-800 font-medium">{({ realization: t.realization, interior: t.interiorDesign, Architecture: t.architecture })[project.category] || project.category}</span>
           </div>
         </div>
       </header>

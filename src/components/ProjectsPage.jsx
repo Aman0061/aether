@@ -7,14 +7,15 @@ import { projectsTranslations } from '../translations/projects'
 import { projectDataTranslations } from '../translations/projectData'
 
 const ProjectsPage = () => {
-  const [activeFilter, setActiveFilter] = useState('interior')
+  const [activeFilter, setActiveFilter] = useState('realization')
   const projectsRef = useScrollAnimation(activeFilter)
   const { lang } = useLanguage()
   const t = projectsTranslations[lang]
 
-  const filters = ['interior', 'Architecture']
+  const filters = ['realization', 'interior', 'Architecture']
 
   const labels = {
+    'realization': t.realization,
     'interior': t.interiorDesign,
     'Architecture': t.architecture,
   }
@@ -24,11 +25,7 @@ const ProjectsPage = () => {
 
   // Фильтрация данных из импортированного файла
   const filteredProjects = useMemo(() => {
-    if (activeFilter === 'Architecture') {
-      return projectsData.filter((project) => project.category === 'Architecture')
-    }
-    // Дизайн интерьера — всё кроме архитектуры
-    return projectsData.filter((project) => project.category !== 'Architecture')
+    return projectsData.filter((project) => project.category === activeFilter)
   }, [activeFilter])
 
   return (

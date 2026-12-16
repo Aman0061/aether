@@ -101,7 +101,7 @@ export const servicesTranslations = {
     ],
 
     // 4. Author's Supervision
-    supervisionTitle: "Author's Supervision",
+    supervisionTitle: 'Realization',
     supervisionDesc: 'Quality control of construction against the design. Regular site visits to ensure the vision is realized without distortion.',
 
     cta: 'Ready to discuss your project?',
@@ -200,7 +200,7 @@ export const servicesTranslations = {
       'Рабочая документация',
     ],
 
-    supervisionTitle: 'Авторское сопровождение',
+    supervisionTitle: 'Реализация',
     supervisionDesc: 'Контроль соответствия ремонтных работ дизайн-проекту. Регулярные выезды на объект для воплощения задумки без искажений.',
 
     cta: 'Готовы обсудить ваш проект?',

@@ -9,12 +9,22 @@ const Hero = () => {
 
   return (
     <header ref={heroRef} className="relative h-screen w-full overflow-hidden">
-      {/* Background Image - из папки Фоновые для главной страницы */}
+      {/* Фотография остаётся резервным фоном, пока видео не загрузилось. */}
       <div className="absolute inset-0">
         <img
           src="/images/Contemporary house 340/k1.jpg"
           alt="Luxury Living Room Interior"
           className="w-full h-full object-cover object-center"
+        />
+        <video
+          className="absolute inset-0 w-full h-full object-cover object-center motion-reduce:hidden"
+          src="/videos/hero-preview.mp4"
+          poster="/images/Contemporary house 340/k1.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
         />
       </div>
 

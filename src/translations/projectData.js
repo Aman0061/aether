@@ -1,5 +1,20 @@
 // Translations for project titles and locations (by project id)
 export const projectDataTranslations = {
+  20: {
+    title: { EN: 'Dostyk Residence 212 sq.m', RU: 'Достык Резиденс 212 м²' },
+    location: { EN: 'Dostyk Residence', RU: 'Достык Резиденс' },
+  },
+  21: {
+    title: { EN: 'Orazgali Mansion 430 sq.m', RU: 'Вилла Оразгали 430 м²' },
+  },
+  22: {
+    title: { EN: 'Ermensay Duplex 204 sq.m', RU: 'Дуплекс Ерменсай 204 м²' },
+    location: { EN: 'Ermensay', RU: 'Ерменсай' },
+  },
+  19: {
+    title: { EN: 'Ala Tau Hills Duplex 200 sq.m', RU: 'Дюплекс Ала Тау Хиллс 200 м²' },
+    location: { EN: 'Ala Tau Hills', RU: 'Ала Тау Хиллс' },
+  },
   1: {
     title: { EN: 'Kyrgyzstan 2', RU: 'Киргизия 2' },
     location: { EN: 'Kyrgyzstan', RU: 'Киргизия' },

@@ -6,10 +6,10 @@ import { useLanguage } from '../context/LanguageContext'
 import { servicesTranslations } from '../translations/services'
 
 const CATEGORY_IMAGES = [
-  '/images/8.jpg',
-  '/images/B3.jpg',
-  '/images/C1.jpg',
   '/images/residence.avif',
+  '/images/C1.jpg',
+  '/images/B3.jpg',
+  '/images/8.jpg',
 ]
 
 const ServicesPage = () => {
@@ -20,6 +20,12 @@ const ServicesPage = () => {
   const [openAccordion, setOpenAccordion] = useState(null)
 
   const categories = [
+    {
+      id: 'supervision',
+      title: t.supervisionTitle,
+      subCount: 0,
+      subs: [],
+    },
     {
       id: 'viz',
       title: t.vizTitle,
@@ -46,12 +52,6 @@ const ServicesPage = () => {
         { title: t.archResidential, items: null, archList: true },
         { title: t.archHoreca, items: null, archList: true },
       ],
-    },
-    {
-      id: 'supervision',
-      title: t.supervisionTitle,
-      subCount: 0,
-      subs: [],
     },
   ]
 
