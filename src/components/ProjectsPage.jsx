@@ -77,7 +77,7 @@ const ProjectsPage = () => {
               </div>
 
               <div className="flex justify-between items-baseline border-t border-neutral-100 pt-4">
-                <h2 className="text-lg md:text-xl font-serif font-light text-neutral-800 group-hover:italic transition-all duration-300">
+                <h2 className="text-lg md:text-xl font-serif font-light text-neutral-800 transition-all duration-300">
                   {getProjectTitle(project)}
                 </h2>
                 <span className="text-xs text-neutral-400 font-light tracking-wide">
@@ -89,7 +89,7 @@ const ProjectsPage = () => {
           ))
         ) : (
           <div className="col-span-2 py-20 text-center fade-in-up">
-            <p className="text-neutral-400 font-serif italic text-xl">
+            <p className="text-neutral-400 font-serif text-xl">
               {t.noProjects}
             </p>
           </div>

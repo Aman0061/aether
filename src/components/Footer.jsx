@@ -13,7 +13,7 @@ const Footer = () => {
             <h2 className="text-4xl md:text-6xl font-serif mb-12 text-neutral-900">
               {t.headline}
               <br />
-              <span className="italic">{t.headlineItalic}</span>
+              <span>{t.headlineItalic}</span>
             </h2>
             <a
               href="mailto:architectsvimana@gmail.com"

@@ -12,14 +12,14 @@ const Hero = () => {
       {/* Фотография остаётся резервным фоном, пока видео не загрузилось. */}
       <div className="absolute inset-0">
         <img
-          src="/images/Contemporary house 340/k1.jpg"
+          src="/images/Contemporary house 340/k1.webp"
           alt="Luxury Living Room Interior"
           className="w-full h-full object-cover object-center"
         />
         <video
           className="absolute inset-0 w-full h-full object-cover object-center motion-reduce:hidden"
-          src="/videos/hero-preview.mp4"
-          poster="/images/Contemporary house 340/k1.jpg"
+          src="/videos/hero-vimana.mp4"
+          poster="/images/Contemporary house 340/k1.webp"
           autoPlay
           muted
           loop

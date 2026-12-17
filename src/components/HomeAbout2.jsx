@@ -25,8 +25,9 @@ const HomeAbout2 = () => {
           <div className="md:col-span-6 fade-in-up delay-100">
             <div className="aspect-square md:aspect-[4/3] overflow-hidden">
               <img
-                src="/images/C1.jpg"
+                src="/images/home-1.jpg"
                 alt="Vimana Design"
+                loading="lazy"
                 className="w-full h-full object-cover hover:grayscale-0 transition-all duration-700"
               />
             </div>

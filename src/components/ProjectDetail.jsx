@@ -99,7 +99,7 @@ const ProjectDetail = () => {
 
       {/* Навигация к следующему проекту (Опционально) */}
       <div className="mt-32 pt-12 border-t border-neutral-200 flex justify-end fade-in-up">
-         <Link to="/contact" className="text-xl md:text-3xl font-serif italic hover:text-neutral-500 transition-colors">
+         <Link to="/contact" className="text-xl md:text-3xl font-serif hover:text-neutral-500 transition-colors">
             {t.discussProject} &rarr;
          </Link>
       </div>

@@ -409,13 +409,13 @@ export const projectsData = [
     category: 'Architecture',
     area: '228 m²',
     location: 'Bishkek',
-    preview: "/images/Contemporary house 340/6.png",
+    preview: "/images/Contemporary house 340/6-preview.webp",
     aspect: 'aspect-[4/3]',
     delay: 'delay-500',
     images: [
-      '/images/Contemporary house 340/6.png',
-      '/images/Contemporary house 340/8.png',
-      '/images/Contemporary house 340/9.png',
+      '/images/Contemporary house 340/6.webp',
+      '/images/Contemporary house 340/8.webp',
+      '/images/Contemporary house 340/9.webp',
     ],
   }
 ]

@@ -20,7 +20,7 @@ const StudioPage = () => {
           
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-medium leading-tight text-balance text-black">
             {t.headline}{' '}
-            <span className="italic text-neutral-600">{t.headlineItalic}</span> {t.headlineEnd}
+            <span className="text-neutral-600">{t.headlineItalic}</span> {t.headlineEnd}
           </h1>
           
           <div className="mt-12 md:max-w-3xl md:ml-auto">
@@ -45,7 +45,7 @@ const StudioPage = () => {
           </div>
           <div className="md:col-span-4 md:col-start-8 px-6 md:px-0 fade-in-up delay-100">
             {/* Quote: font-medium + black */}
-            <blockquote className="text-2xl md:text-3xl font-serif font-medium italic leading-relaxed mb-8 text-black">
+            <blockquote className="text-2xl md:text-3xl font-serif font-medium leading-relaxed mb-8 text-black">
               {t.quote}
             </blockquote>
             <div className="space-y-2">
@@ -112,7 +112,7 @@ const StudioPage = () => {
       <div className="px-6 md:px-12 mb-32 max-w-7xl mx-auto">
         <div className="mb-16 md:mb-24 fade-in-up">
           {/* Header: bold + black */}
-          <h2 className="text-4xl font-serif font-medium italic text-black mb-6">
+          <h2 className="text-4xl font-serif font-medium text-black mb-6">
             {t.materialsTitle}
           </h2>
           <div className="w-16 h-[2px] bg-black"></div>
@@ -186,7 +186,7 @@ const StudioPage = () => {
           <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12 text-white z-10">
             {/* Label: font-bold */}
             <p className="text-xs font-bold uppercase tracking-[0.3em] mb-4 drop-shadow-md">{t.behindScenes}</p>
-            <h2 className="text-4xl md:text-6xl font-serif font-medium italic drop-shadow-md">{t.atelier}</h2>
+            <h2 className="text-4xl md:text-6xl font-serif font-medium drop-shadow-md">{t.atelier}</h2>
           </div>
         </div>
       </div>

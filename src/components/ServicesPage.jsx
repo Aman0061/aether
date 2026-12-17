@@ -6,7 +6,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { servicesTranslations } from '../translations/services'
 
 const CATEGORY_IMAGES = [
-  '/images/residence.avif',
+  '/images/orazgali-mansion/Кухня Столовая Оразгали 13.jpg',
   '/images/C1.jpg',
   '/images/B3.jpg',
   '/images/8.jpg',

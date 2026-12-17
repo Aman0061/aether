@@ -16,8 +16,9 @@ const HomeTagline = () => {
         <div className="md:col-span-6 fade-in-up">
           <div className="aspect-[3/4] overflow-hidden">
             <img
-              src="/images/8.jpg"
+              src="/images/home-2.jpg"
               alt="Vimana Architecture"
+              loading="lazy"
               className="w-full h-full object-cover hover:grayscale-0 transition-all duration-700"
             />
           </div>

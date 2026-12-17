@@ -28,7 +28,7 @@ const Projects = () => {
           <span className="block text-sm font-bold tracking-[0.2em] text-neutral-500 mb-3 uppercase">
             {t.featuredWorks}
           </span>
-          <h3 className="text-4xl md:text-5xl font-serif font-medium italic text-black">
+          <h3 className="text-4xl md:text-5xl font-serif font-medium text-black">
             {t.curatedSpaces}
           </h3>
         </div>
@@ -58,6 +58,7 @@ const Projects = () => {
                 <img
                   src={project.preview}
                   alt={getTitle(project)}
+                  loading="lazy"
                   className={`w-full object-cover img-zoom ${idx === 0 ? 'h-[60vh] md:h-[80vh]' : idx === 1 ? 'h-[60vh] md:h-[70vh]' : 'h-[50vh]'}`}
                 />
               </div>
