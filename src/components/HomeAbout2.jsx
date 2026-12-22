@@ -1,6 +1,8 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useLanguage } from '../context/LanguageContext'
 import { homeTranslations } from '../translations/home'
+import { imageSrcSet } from '../utils/responsiveImage'
+import LoadingImage from './LoadingImage'
 
 const HomeAbout2 = () => {
   const sectionRef = useScrollAnimation()
@@ -24,8 +26,10 @@ const HomeAbout2 = () => {
           </div>
           <div className="md:col-span-6 fade-in-up delay-100">
             <div className="aspect-square md:aspect-[4/3] overflow-hidden">
-              <img
+              <LoadingImage
                 src="/images/home-1.jpg"
+                srcSet={imageSrcSet('/images/home-1.jpg')}
+                sizes="(min-width: 768px) 50vw, 100vw"
                 alt="Vimana Design"
                 loading="lazy"
                 className="w-full h-full object-cover hover:grayscale-0 transition-all duration-700"

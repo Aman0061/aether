@@ -1,6 +1,8 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useLanguage } from '../context/LanguageContext'
 import { homeTranslations } from '../translations/home'
+import { imageSrcSet } from '../utils/responsiveImage'
+import LoadingImage from './LoadingImage'
 
 const HomeTagline = () => {
   const sectionRef = useScrollAnimation()
@@ -15,8 +17,10 @@ const HomeTagline = () => {
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
         <div className="md:col-span-6 fade-in-up">
           <div className="aspect-[3/4] overflow-hidden">
-            <img
+            <LoadingImage
               src="/images/home-2.jpg"
+              srcSet={imageSrcSet('/images/home-2.jpg')}
+              sizes="(min-width: 768px) 50vw, 100vw"
               alt="Vimana Architecture"
               loading="lazy"
               className="w-full h-full object-cover hover:grayscale-0 transition-all duration-700"

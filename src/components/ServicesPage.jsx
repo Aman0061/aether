@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useLanguage } from '../context/LanguageContext'
 import { servicesTranslations } from '../translations/services'
+import { imageSrcSet } from '../utils/responsiveImage'
+import LoadingImage from './LoadingImage'
 
 const CATEGORY_IMAGES = [
   '/images/orazgali-mansion/Кухня Столовая Оразгали 13.jpg',
@@ -131,8 +133,10 @@ const ServicesPage = () => {
               onClick={() => toggleAccordion(index)}
             >
               <div className="aspect-[4/3] bg-neutral-100 overflow-hidden">
-                <img
+                <LoadingImage
                   src={CATEGORY_IMAGES[index]}
+                  srcSet={imageSrcSet(CATEGORY_IMAGES[index])}
+                  sizes="(min-width: 1600px) 800px, (min-width: 768px) 50vw, 100vw"
                   alt={cat.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
@@ -202,8 +206,10 @@ const ServicesPage = () => {
                       )}
                     </div>
                     <div className="aspect-[4/3] rounded-lg overflow-hidden bg-neutral-100 shrink-0">
-                      <img
+                      <LoadingImage
                         src={CATEGORY_IMAGES[index]}
+                        srcSet={imageSrcSet(CATEGORY_IMAGES[index])}
+                        sizes="(min-width: 1600px) 800px, (min-width: 768px) 50vw, 100vw"
                         alt={cat.title}
                         className="w-full h-full object-cover"
                         loading="lazy"

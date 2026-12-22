@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
+import { imageSrcSet } from '../utils/responsiveImage'
+import LoadingImage from './LoadingImage'
 
 const Lightbox = ({ images, currentIndex, onClose, onPrev, onNext }) => {
   useEffect(() => {
@@ -52,13 +54,17 @@ const Lightbox = ({ images, currentIndex, onClose, onPrev, onNext }) => {
       )}
 
       <div
-        className="max-w-[90vw] max-h-[90vh] flex items-center justify-center p-4"
+        className="w-[90vw] h-[80vh] max-w-[1600px] flex items-center justify-center p-4"
         onClick={(e) => e.stopPropagation()}
       >
-        <img
+        <LoadingImage
+          key={img}
+          tone="dark"
           src={img}
+          srcSet={imageSrcSet(img)}
+          sizes="90vw"
           alt=""
-          className="max-w-full max-h-[90vh] object-contain"
+          className="w-full h-full object-contain"
         />
       </div>
 

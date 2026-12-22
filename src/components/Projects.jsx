@@ -6,6 +6,8 @@ import { homeTranslations } from '../translations/home'
 import { projectsTranslations } from '../translations/projects'
 import { projectDataTranslations } from '../translations/projectData'
 import { projectsData } from '../data/projects'
+import { imageSrcSet } from '../utils/responsiveImage'
+import LoadingImage from './LoadingImage'
 
 const Projects = () => {
   const projectsRef = useScrollAnimation()
@@ -54,12 +56,14 @@ const Projects = () => {
             className={`block group cursor-pointer fade-in-up ${idx === 2 ? 'mb-12' : 'mb-24 md:mb-40'}`}
           >
             <div className={`grid grid-cols-1 md:grid-cols-12 gap-8 ${L.grid}`}>
-              <div className={`img-zoom-container overflow-hidden ${L.img}`}>
-                <img
+              <div className={`img-zoom-container overflow-hidden ${L.img} ${idx === 0 ? 'h-[60vh] md:h-[80vh]' : idx === 1 ? 'h-[60vh] md:h-[70vh]' : 'h-[50vh]'}`}>
+                <LoadingImage
                   src={project.preview}
+                  srcSet={imageSrcSet(project.preview)}
+                  sizes={`(min-width: 768px) ${idx === 0 ? 75 : idx === 1 ? 67 : 50}vw, 100vw`}
                   alt={getTitle(project)}
                   loading="lazy"
-                  className={`w-full object-cover img-zoom ${idx === 0 ? 'h-[60vh] md:h-[80vh]' : idx === 1 ? 'h-[60vh] md:h-[70vh]' : 'h-[50vh]'}`}
+                  className="w-full h-full object-cover img-zoom"
                 />
               </div>
               <div className={`flex flex-col ${L.text}`}>

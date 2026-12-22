@@ -1,6 +1,7 @@
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useLanguage } from '../context/LanguageContext'
 import { studioTranslations } from '../translations/studio'
+import LoadingImage from './LoadingImage'
 
 const StudioPage = () => {
   const studioRef = useScrollAnimation()
@@ -36,7 +37,7 @@ const StudioPage = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center max-w-[1800px] mx-auto">
           <div className="md:col-span-5 md:col-start-2 fade-in-up hover-trigger">
             <div className="img-container aspect-[3/4] md:aspect-[4/5] overflow-hidden">
-              <img
+              <LoadingImage
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1200&auto=format&fit=crop"
                 alt="Elena Volkova Portrait"
                 className="w-full h-full object-cover img-zoom grayscale hover:grayscale-0 transition-all duration-1000"
@@ -123,7 +124,7 @@ const StudioPage = () => {
           <div className="space-y-8 md:mt-24">
             <div className="fade-in-up hover-trigger">
               <div className="img-container aspect-square mb-8">
-                <img
+                <LoadingImage
                   src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=800&auto=format&fit=crop"
                   alt="Stone Texture"
                   className="w-full h-full object-cover img-zoom"
@@ -141,7 +142,7 @@ const StudioPage = () => {
           <div className="space-y-8">
             <div className="fade-in-up delay-100 hover-trigger">
               <div className="img-container aspect-[3/4] mb-8">
-                <img
+                <LoadingImage
                   src="https://images.unsplash.com/photo-1597211833712-5e41faa202ea?q=80&w=800&auto=format&fit=crop"
                   alt="Light Shadow"
                   className="w-full h-full object-cover img-zoom"
@@ -158,7 +159,7 @@ const StudioPage = () => {
           <div className="space-y-8 md:mt-12">
             <div className="fade-in-up delay-200 hover-trigger">
               <div className="img-container aspect-square mb-8">
-                <img
+                <LoadingImage
                   src="/images/wood.jpg"
                   alt="Wood Detail"
                   className="w-full h-full object-cover img-zoom"
@@ -177,7 +178,7 @@ const StudioPage = () => {
       <div className="px-4 md:px-0 mb-32">
         <div className="max-w-[1800px] mx-auto relative group cursor-pointer fade-in-up">
           <div className="img-container aspect-[16/9] md:aspect-[21/9] overflow-hidden">
-            <img
+            <LoadingImage
               src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2000&auto=format&fit=crop"
               alt="Team Working"
               className="w-full h-full object-cover img-zoom grayscale hover:grayscale-0 transition-all duration-1000"

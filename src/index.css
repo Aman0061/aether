@@ -2,6 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
+.image-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.image-frame[data-image-status='loading']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(110deg, #e6e4e0 20%, #f6f5f3 40%, #e6e4e0 60%);
+  background-size: 200% 100%;
+  animation: image-shimmer 1.6s ease-in-out infinite;
+}
+
+.image-frame[data-image-status='error'] > img {
+  visibility: hidden;
+}
+
+.image-frame[data-tone='dark'][data-image-status='loading']::after {
+  background-image: linear-gradient(110deg, #222 20%, #353535 40%, #222 60%);
+}
+
+.image-frame-error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: #e9e7e4;
+  color: #73716e;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+@keyframes image-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.hero-slide.image-frame { position: absolute; }
+
 .hero-slide {
   opacity: 0;
   transform: scale(1.04);
@@ -16,6 +63,10 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-slide {
     transition: none;
+  }
+
+  .image-frame[data-image-status='loading']::after {
+    animation: none;
   }
 }
 

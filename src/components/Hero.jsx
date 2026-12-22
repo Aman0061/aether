@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useLanguage } from '../context/LanguageContext'
 import { homeTranslations } from '../translations/home'
+import { imageSrcSet } from '../utils/responsiveImage'
+import LoadingImage from './LoadingImage'
 
 const slides = [
   '/images/Contemporary house 340/k1.webp',
@@ -29,11 +31,14 @@ const Hero = () => {
     <header ref={heroRef} className="relative h-screen w-full overflow-hidden">
       <div className="absolute inset-0" aria-hidden="true">
         {slides.map((src, index) => (
-          <img
+          <LoadingImage
             key={src}
             src={src}
+            srcSet={imageSrcSet(src)}
+            sizes="100vw"
             alt=""
-            className={`hero-slide absolute inset-0 w-full h-full object-cover object-center ${index === activeSlide ? 'is-active' : ''}`}
+            containerClassName={`hero-slide inset-0 ${index === activeSlide ? 'is-active' : ''}`}
+            className="w-full h-full object-cover object-center"
             fetchPriority={index === 0 ? 'high' : 'auto'}
           />
         ))}

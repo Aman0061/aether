@@ -5,6 +5,8 @@ import { useLanguage } from '../context/LanguageContext'
 import { projectsData } from '../data/projects'
 import { projectsTranslations } from '../translations/projects'
 import { projectDataTranslations } from '../translations/projectData'
+import { imageSrcSet } from '../utils/responsiveImage'
+import LoadingImage from './LoadingImage'
 
 const ProjectsPage = () => {
   const [activeFilter, setActiveFilter] = useState('realization')
@@ -61,15 +63,13 @@ const ProjectsPage = () => {
               className={`project-card group cursor-pointer fade-in-up ${project.delay}`}
             >
               <div className={`img-container aspect-[4/3] w-full mb-4 bg-neutral-100 overflow-hidden relative`}>
-                <img
+                <LoadingImage
                   src={project.preview} // Используем поле preview из data/projects.js
+                  srcSet={imageSrcSet(project.preview)}
+                  sizes="(min-width: 1600px) 500px, (min-width: 768px) 33vw, 50vw"
                   alt={getProjectTitle(project)}
                   className="w-full h-full object-cover img-zoom"
                   loading="lazy"
-                  onError={(e) => {
-                    e.target.style.display = 'none' 
-                    e.target.parentElement.classList.add('bg-neutral-200')
-                  }}
                 />
                 <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 text-[10px] tracking-widest uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   {labels[project.category] || project.category}

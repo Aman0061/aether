@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useLanguage } from '../context/LanguageContext'
 import { homeTranslations } from '../translations/home'
+import { imageSrcSet } from '../utils/responsiveImage'
+import LoadingImage from './LoadingImage'
 
 const HomeAbout = () => {
   const sectionRef = useScrollAnimation()
@@ -16,8 +18,10 @@ const HomeAbout = () => {
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center">
         <div className="md:col-span-6 fade-in-up">
           <div className="aspect-[3/4] overflow-hidden relative group">
-            <img
+            <LoadingImage
               src="/images/B3.jpg"
+              srcSet={imageSrcSet('/images/B3.jpg')}
+              sizes="(min-width: 768px) 50vw, 100vw"
               alt="Vimana Studio"
               loading="lazy"
               className="w-full h-full object-cover hover:grayscale-0 transition-all duration-700"

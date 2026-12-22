@@ -7,6 +7,8 @@ import { projectsData } from '../data/projects'
 import { projectsTranslations } from '../translations/projects'
 import { projectDataTranslations } from '../translations/projectData'
 import Lightbox from './Lightbox'
+import { imageSrcSet } from '../utils/responsiveImage'
+import LoadingImage from './LoadingImage'
 
 const ProjectDetail = () => {
   const { id } = useParams()
@@ -69,18 +71,17 @@ const ProjectDetail = () => {
               className={`fade-in-up overflow-hidden bg-neutral-100 cursor-pointer group aspect-square ${
                 isWide ? 'col-span-2' : ''
               }`}
-              onClick={() => setLightboxIndex(index)}
+              onClick={(event) => {
+                if (!event.target.closest('[data-image-status="error"]')) setLightboxIndex(index)
+              }}
             >
-              <img
+              <LoadingImage
                 src={img}
+                srcSet={imageSrcSet(img)}
+                sizes={isWide ? '(min-width: 1600px) 800px, (min-width: 1024px) 50vw, (min-width: 768px) 67vw, 100vw' : '(min-width: 1600px) 400px, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'}
                 alt={`${getProjectTitle(project)} — ${index + 1}`}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
-                onError={(e) => {
-                  e.target.style.display = 'none'
-                  e.target.parentElement.classList.add('bg-neutral-200')
-                  e.target.parentElement.classList.remove('cursor-pointer')
-                }}
               />
             </div>
           )
