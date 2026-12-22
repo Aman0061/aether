@@ -1,31 +1,42 @@
+import { useEffect, useState } from 'react'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useLanguage } from '../context/LanguageContext'
 import { homeTranslations } from '../translations/home'
+
+const slides = [
+  '/images/Contemporary house 340/k1.webp',
+  '/images/home-1.jpg',
+  '/images/home-2.jpg',
+]
 
 const Hero = () => {
   const heroRef = useScrollAnimation()
   const { lang } = useLanguage()
   const t = homeTranslations[lang]
+  const [activeSlide, setActiveSlide] = useState(0)
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (reducedMotion.matches) return
+
+    const timer = window.setTimeout(() => {
+      setActiveSlide((current) => (current + 1) % slides.length)
+    }, 4500)
+    return () => window.clearTimeout(timer)
+  }, [activeSlide])
 
   return (
     <header ref={heroRef} className="relative h-screen w-full overflow-hidden">
-      {/* Фотография остаётся резервным фоном, пока видео не загрузилось. */}
-      <div className="absolute inset-0">
-        <img
-          src="/images/Contemporary house 340/k1.webp"
-          alt="Luxury Living Room Interior"
-          className="w-full h-full object-cover object-center"
-        />
-        <video
-          className="absolute inset-0 w-full h-full object-cover object-center motion-reduce:hidden"
-          src="/videos/hero-vimana.mp4"
-          poster="/images/Contemporary house 340/k1.webp"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-hidden="true"
-        />
+      <div className="absolute inset-0" aria-hidden="true">
+        {slides.map((src, index) => (
+          <img
+            key={src}
+            src={src}
+            alt=""
+            className={`hero-slide absolute inset-0 w-full h-full object-cover object-center ${index === activeSlide ? 'is-active' : ''}`}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+          />
+        ))}
       </div>
 
       <div className="absolute inset-0 bg-black/50"></div>
@@ -48,6 +59,21 @@ const Hero = () => {
             {t.heroCta}
           </a>
         </div>
+      </div>
+
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-3">
+        {slides.map((src, index) => (
+          <button
+            key={src}
+            type="button"
+            onClick={() => setActiveSlide(index)}
+            aria-label={`${lang === 'RU' ? 'Показать фотографию' : 'Show photo'} ${index + 1}`}
+            aria-pressed={index === activeSlide}
+            className="group flex h-10 items-center px-1"
+          >
+            <span className={`block h-0.5 transition-all duration-500 ${index === activeSlide ? 'w-10 bg-white' : 'w-6 bg-white/50 group-hover:bg-white/80'}`} />
+          </button>
+        ))}
       </div>
     </header>
   )
