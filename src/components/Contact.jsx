@@ -16,10 +16,8 @@ const Contact = () => {
     email: '',
     type: '',
     details: '',
+    website: '',
   })
-
-  const TG_BOT_TOKEN = import.meta.env.VITE_TG_BOT_TOKEN
-  const TG_CHAT_ID = import.meta.env.VITE_TG_CHAT_ID
 
   const handleChange = (e) => {
     setFormData({
@@ -32,18 +30,6 @@ const Contact = () => {
     e.preventDefault()
     setIsSubmitting(true)
 
-    const message = `
-<b>🔔 ${t.tgTitle}</b>
-
-<b>👤 ${t.tgName}:</b> ${formData.name}
-<b>📱 ${t.tgPhone}:</b> ${formData.phone}
-<b>📧 ${t.tgEmail}:</b> ${formData.email || t.notSpecified}
-<b>🏠 ${t.tgType}:</b> ${formData.type || t.notSpecified}
-
-<b>📝 ${t.tgDetails}:</b>
-${formData.details || t.noComments}
-    `
-
     const sendMessagePromise = async () => {
       const response = await fetch('/api/send-message', {
         method: 'POST',
@@ -51,7 +37,8 @@ ${formData.details || t.noComments}
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          message,
+          ...formData,
+          lang,
         }),
       })
     
@@ -68,7 +55,7 @@ ${formData.details || t.noComments}
       error: t.toastError,
     })
     .then(() => {
-      setFormData({ name: '', phone: '', email: '', type: '', details: '' })
+      setFormData({ name: '', phone: '', email: '', type: '', details: '', website: '' })
     })
     .catch((err) => {
       console.error(err)
@@ -147,11 +134,16 @@ ${formData.details || t.noComments}
         {/* Right Column: Form */}
         <div className="md:col-span-7 md:pl-12 lg:pl-24 pt-8 md:pt-4 fade-in-up delay-100">
           <form className="space-y-2" onSubmit={handleSubmit}>
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="contact-website">Website</label>
+              <input id="contact-website" name="website" type="text" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
               <div className="group">
                 <input
                   type="text"
                   name="name"
+                  maxLength={100}
                   placeholder={t.placeholderName}
                   required
                   // INPUT: добавил text-black placeholder:text-neutral-500
@@ -165,6 +157,7 @@ ${formData.details || t.noComments}
                 <input
                   type="tel"
                   name="phone"
+                  maxLength={40}
                   placeholder={t.placeholderPhone}
                   required
                   className="minimal-input text-black placeholder:text-neutral-500 border-neutral-300 focus:border-black"
@@ -179,6 +172,7 @@ ${formData.details || t.noComments}
               <input
                 type="email"
                 name="email"
+                maxLength={254}
                 placeholder="Email"
                 className="minimal-input text-black placeholder:text-neutral-500 border-neutral-300 focus:border-black"
                 value={formData.email}
@@ -191,6 +185,7 @@ ${formData.details || t.noComments}
               <input
                 type="text"
                 name="type"
+                maxLength={150}
                 placeholder={t.placeholderType}
                 className="minimal-input text-black placeholder:text-neutral-500 border-neutral-300 focus:border-black"
                 value={formData.type}
@@ -203,6 +198,7 @@ ${formData.details || t.noComments}
               <textarea
                 rows="4"
                 name="details"
+                maxLength={2000}
                 placeholder={t.placeholderDetails}
                 className="minimal-input resize-none text-black placeholder:text-neutral-500 border-neutral-300 focus:border-black"
                 value={formData.details}
