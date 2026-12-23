@@ -2,7 +2,7 @@ export const contactTranslations = {
   EN: {
     title: 'Discuss your project',
     address: 'Address',
-    addressLines: ['Bishkek, Kyrgyzstan', 'Presnenskaya nab., 12', 'Federation Tower'],
+    addressLines: ['Bishkek, Kyrgyzstan'],
     social: 'Social',
     placeholderName: 'Name',
     placeholderPhone: 'Phone',
@@ -24,7 +24,7 @@ export const contactTranslations = {
   RU: {
     title: 'Обсудить проект',
     address: 'Адрес',
-    addressLines: ['Бишкек, Кыргызстан', 'Пресненская наб., 12', 'Башня Федерация'],
+    addressLines: ['Бишкек, Кыргызстан'],
     social: 'Соцсети',
     placeholderName: 'Имя',
     placeholderPhone: 'Телефон',
